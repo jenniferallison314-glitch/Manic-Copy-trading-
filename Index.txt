@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Maniac Copy Trading</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f4f6f8;}
+    header {background:#243B55; color:white; padding:15px 20px; display:flex; justify-content:space-between; align-items:center;}
+    header h1 {font-size:22px;}
+    header button {background:#ff7f50; border:none; padding:8px 16px; border-radius:5px; color:white; cursor:pointer;}
+    .container {padding:30px; max-width:1000px; margin:auto;}
+    .stats {display:flex; flex-wrap:wrap; justify-content:space-around;}
+    .card {background:white; width:280px; margin:10px; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+    .card h3 {color:#243B55;}
+    table {width:100%; border-collapse:collapse; margin-top:30px;}
+    th, td {border-bottom:1px solid #ddd; padding:10px; text-align:left;}
+    th {background:#243B55; color:white;}
+    input[type="number"] {width:80px; padding:5px;}
+    button.save {background:#243B55; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;}
+    button.save:hover {background:#ff7f50;}
+    @media(max-width:700px){.stats{flex-direction:column; align-items:center;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Admin Dashboard</h1>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>Platform Overview</h2>
+  <div class="stats">
+    <div class="card">
+      <h3>Total Users</h3>
+      <p id="total-users">320</p>
+    </div>
+    <div class="card">
+      <h3>Total Deposits</h3>
+      <p id="total-deposits">$256,000</p>
+    </div>
+    <div class="card">
+      <h3>Total Profit</h3>
+      <p id="total-profit">$48,230</p>
+    </div>
+  </div>
+
+  <h2>Trader Performance</h2>
+  <table id="trader-table">
+    <tr>
+      <th>Trader</th>
+      <th>Followers</th>
+      <th>30-Day Return (%)</th>
+      <th>Update</th>
+    </tr>
+    <tr>
+      <td>Trader_X</td>
+      <td>1250</td>
+      <td><input type="number" value="18.2" step="0.1"></td>
+      <td><button class="save" onclick="updateRow(this)">Save</button></td>
+    </tr>
+    <tr>
+      <td>AlphaMan</td>
+      <td>980</td>
+      <td><input type="number" value="12.5" step="0.1"></td>
+      <td><button class="save" onclick="updateRow(this)">Save</button></td>
+    </tr>
+    <tr>
+      <td>GoldKing</td>
+      <td>1400</td>
+      <td><input type="number" value="22.1" step="0.1"></td>
+      <td><button class="save" onclick="updateRow(this)">Save</button></td>
+    </tr>
+  </table>
+</div>
+
+<script>
+function logout(){
+  window.location.href = "login.html";
+}
+
+function updateRow(btn){
+  const row = btn.closest('tr');
+  const trader = row.cells[0].innerText;
+  const newValue = row.querySelector('input').value;
+  alert(`${trader}'s 30-day return updated to ${newValue}%`);
+}
+</script>
+
+</body>
+</html>
